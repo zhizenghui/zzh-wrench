@@ -1,0 +1,17 @@
+package cn.it.wrench;
+
+import org.springframework.beans.factory.annotation.Configurable;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@Configurable
+@SpringBootApplication(scanBasePackages = {"cn.it.wrench"})
+@SpringBootConfiguration  // 明确添加此注解
+public class Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class);
+    }
+
+}
