@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.zzh</groupId>
+        <groupId>io.github.zhizenghui</groupId>
         <artifactId>zzh-wrench</artifactId>
         <version>1.0</version>
     </parent>
@@ -13,7 +13,7 @@
 
     <name>zzh-wrench-taskJob</name>
     <description>任务调度</description>
-    <url>https://github.com/zhizenghui</url>
+    <url>https://github.com/zhizenghui/zzh-wrench</url>
 
     <licenses>
         <license>
@@ -22,6 +22,233 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
+
+        <developers>
+            <!-- 开发者唯一标识符 -->
+            <developer>
+                <!-- 开发者ID -->
+                <id>zzh</id>
+                <!-- 开发者姓名 -->
+                <name>zzh</name>
+                <!-- 开发者邮箱 -->
+                <email>3306351824@qq.com</email>
+                <!-- 开发者个人主页URL -->
+                <url>https://github.com/zzh</url>
+                <!-- 开发者所属组织 -->
+                <organization>zzh-wrench</organization>
+                <!-- 组织URL -->
+                <organizationUrl>https://github.com/zhizenghui/zzh-wrench</organizationUrl>
+                <!-- 开发者角色列表 -->
+                <roles>
+                    <!-- 项目经理角色 -->
+                    <role>Project Manager</role>
+                    <!-- 开发者角色 -->
+                    <role>Developer</role>
+                </roles>
+                <!-- 时区设置 -->
+                <timezone>Asia/Shanghai</timezone>
+            </developer>
+        </developers>
+
+    <scm>
+        <!-- SCM连接地址，用于只读访问仓库 -->
+        <connection>scm:git:https://github.com/zhizenghui/zzh-wrench.git</connection>
+        <!-- SCM开发者连接地址，用于读写访问仓库 -->
+        <developerConnection>scm:git:https://github.com/zhizenghui/zzh-wrench.git</developerConnection>
+        <!-- 当前版本标签 -->
+        <tag>HEAD</tag>
+        <!-- 项目在线浏览地址 -->
+        <url>https://github.com/zhizenghui/zzh-wrench</url>
+    </scm>
+
+    <build>
+           <resources>
+               <resource>
+                   <directory>src/main/resources</directory>
+                   <filtering>true</filtering>
+                   <includes>
+                       <include>**/**</include>
+                   </includes>
+               </resource>
+           </resources>
+           <testResources>
+               <testResource>
+                   <directory>src/test/resources</directory>
+                   <filtering>true</filtering>
+                   <includes>
+                       <include>**/**</include>
+                   </includes>
+               </testResource>
+           </testResources>
+           <plugins>
+               <plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-resources-plugin</artifactId>
+                   <version>3.2.0</version>
+                   <configuration>
+                       <encoding>UTF-8</encoding>
+                       <resources>
+                           <resource>
+                               <directory>src/main/resources</directory>
+                               <filtering>false</filtering>
+                           </resource>
+                       </resources>
+                   </configuration>
+               </plugin>
+
+
+
+               <!--   central发布插件    -->
+               <plugin>
+                   <groupId>org.sonatype.central</groupId>
+                   <artifactId>central-publishing-maven-plugin</artifactId>
+                   <version>0.4.0</version>
+                   <extensions>true</extensions>
+                   <configuration>
+                       <publishingServerId>zzh</publishingServerId>
+                       <tokenAuth>true</tokenAuth>
+                       <autoPublish>true</autoPublish>
+                   </configuration>
+               </plugin>
+
+               <!--   source源码插件 -->
+               <plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-source-plugin</artifactId>
+                   <version>3.2.1</version>
+                   <executions>
+                       <execution>
+                           <id>attach-sources</id>
+                           <goals>
+                               <goal>jar</goal>
+                           </goals>
+                       </execution>
+                   </executions>
+               </plugin>
+
+
+               <!--   javadoc插件 -->
+               <plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-javadoc-plugin</artifactId>
+                   <version>3.6.0</version>
+                   <configuration>
+                       <charset>UTF-8</charset>
+                       <encoding>UTF-8</encoding>
+                       <docencoding>UTF-8</docencoding>
+                       <additionalJOption>-Xdoclint:none</additionalJOption>
+                   </configuration>
+                   <executions>
+                       <execution>
+                           <id>attach-javadocs</id>
+                           <phase>package</phase>
+                           <goals>
+                               <goal>jar</goal>
+                           </goals>
+                           <configuration>
+<!--                               <additionalparam>-Xdoclint:none</additionalparam>-->
+<!--                                 /Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home/bin/javadoc -->
+<!--                               <javadocExecutable>${java.home}${file.separator}..${file.separator}bin${file.separator}javadoc</javadocExecutable>-->
+<!--                               <javadocExecutable>${java.home}${file.separator}..${file.separator}bin${file.separator}javadoc</javadocExecutable>-->
+                           </configuration>
+                       </execution>
+                   </executions>
+               </plugin>
+
+
+
+               <plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-shade-plugin</artifactId>
+                   <version>3.2.4</version>
+                   <executions>
+                       <execution>
+                           <phase>package</phase>
+                           <goals>
+                               <goal>shade</goal>
+                           </goals>
+                           <configuration>
+                               <createDependencyReducedPom>true</createDependencyReducedPom>
+                               <dependencyReducedPomLocation>${project.build.directory}/${project.artifactId}-${project.version}.pom</dependencyReducedPomLocation>
+                               <filters>
+                                   <filter>
+                                       <artifact>*:*</artifact>
+                                       <excludes>
+                                           <exclude>META-INF/*.SF</exclude>
+                                           <exclude>META-INF/*.DSA</exclude>
+                                           <exclude>META-INF/*.RSA</exclude>
+                                       </excludes>
+                                   </filter>
+                               </filters>
+                           </configuration>
+                       </execution>
+                   </executions>
+               </plugin>
+
+               <!--加密-->
+               <plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-gpg-plugin</artifactId>
+                   <version>3.0.1</version>
+                   <configuration>
+                       <keyname>7880AB73F2FF00896C13BFB90ACCAA01A5DA0621</keyname>
+
+                   </configuration>
+                   <executions>
+                       <execution>
+                           <id>sign-artifacts</id>
+                           <phase>verify</phase>
+                           <goals>
+                               <goal>sign</goal>
+                           </goals>
+                       </execution>
+                   </executions>
+               </plugin>
+
+
+               <plugin>
+                   <groupId>net.nicoulaj.maven.plugins</groupId>
+                   <artifactId>checksum-maven-plugin</artifactId>
+                   <version>1.10</version>
+                   <executions>
+                       <execution>
+                           <id>create-checksums</id>
+                           <goals>
+                               <goal>artifacts</goal>
+                           </goals>
+                           <configuration>
+                               <algorithms>
+                                   <algorithm>MD5</algorithm>
+                                   <algorithm>SHA-1</algorithm>
+                               </algorithms>
+                               <attachChecksums>true</attachChecksums>
+                           </configuration>
+                       </execution>
+                       <execution>
+                           <id>create-pom-checksums</id>
+                           <goals>
+                               <goal>files</goal>
+                           </goals>
+                           <configuration>
+                               <fileSets>
+                                   <fileSet>
+                                       <directory>${project.build.directory}</directory>
+                                       <includes>
+                                           <include>*.pom</include>
+                                       </includes>
+                                   </fileSet>
+                               </fileSets>
+                               <algorithms>
+                                   <algorithm>MD5</algorithm>
+                                   <algorithm>SHA-1</algorithm>
+                               </algorithms>
+                           </configuration>
+                       </execution>
+                   </executions>
+               </plugin>
+           </plugins>
+       </build>
+
 
 
 
@@ -68,11 +295,11 @@
             <artifactId>junit</artifactId>
             <scope>test</scope>
         </dependency>
-<!--        打包发送全球可以使用-->
+
 <!--        <dependency>-->
 <!--            <groupId>io.github.zhizenghui</groupId>-->
 <!--            <artifactId>zzh-wrench-taskJob</artifactId>-->
-<!--            <version>0.0.0-SNAPSHOT</version>-->
+<!--            <version>1.0</version>-->
 <!--        </dependency>-->
 
 
