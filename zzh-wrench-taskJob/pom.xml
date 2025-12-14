@@ -6,14 +6,18 @@
     <parent>
         <groupId>io.github.zhizenghui</groupId>
         <artifactId>zzh-wrench</artifactId>
-        <version>1.0</version>
+        <version>1.0.0</version>
     </parent>
 
+
     <artifactId>zzh-wrench-taskJob</artifactId>
+    <version>1.0.0</version>
 
     <name>zzh-wrench-taskJob</name>
     <description>任务调度</description>
     <url>https://github.com/zhizenghui/zzh-wrench</url>
+
+
 
     <licenses>
         <license>
@@ -191,8 +195,7 @@
                    <artifactId>maven-gpg-plugin</artifactId>
                    <version>3.0.1</version>
                    <configuration>
-                       <keyname>7880AB73F2FF00896C13BFB90ACCAA01A5DA0621</keyname>
-
+                       <keyname>0ACCAA01A5DA0621</keyname>
                    </configuration>
                    <executions>
                        <execution>
